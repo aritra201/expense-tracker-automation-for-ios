@@ -1,26 +1,27 @@
 const smsService = require('../services/sms.service');
-const { success, error } = require('../utils/responseBuilder');
+const { API } = require('../common/constant');
 
-const smsSend = async (req, res) => {
+async function receiveSms(req, res) {
   try {
-    // TODO: Implement SMS send logic
-    return success.ok(res, result.message || 'SMS sent successfully', result.data);
+    const result = await smsService.ingestSms({
+      text: req.body?.text,
+      sender: req.body?.sender,
+    });
+
+    if (result.skipped) {
+      return res.json({ skipped: result.skipped });
+    }
+    if (result.statusCode === API.HTTP_ACCEPTED) {
+      return res.status(API.HTTP_ACCEPTED).json({ queued: true });
+    }
+    return res.json(result);
   } catch (err) {
     if (err.statusCode === 400) {
-      return error.badRequest(res, err.message);
+      return res.status(400).json({ error: err.message });
     }
-    if (err.statusCode === 401) {
-      return error.unauthorized(res, err.message);
-    }
-    if (err.statusCode === 403) {
-      return error.forbidden(res, err.message);
-    }
-    return error.internal(res, "SMS send failed", err);
+    console.error(err);
+    return res.sendStatus(500);
   }
-};
+}
 
-
-
-module.exports = {
-  smsSend,
-};
+module.exports = { receiveSms };

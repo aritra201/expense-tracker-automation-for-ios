@@ -1,16 +1,27 @@
 {
   "name": "expense-tracker-automation-for-ios",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "SMS expense tracker webhook, queue worker, and read APIs",
+  "main": "src/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/index.js",
+    "start:worker": "node src/worker.js",
+    "dev": "node --watch src/index.js",
+    "dev:worker": "node --watch src/worker.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "express": "^5.3.0"
+    "@google/genai": "^1.0.0",
+    "bullmq": "^5.34.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.3.0",
+    "ioredis": "^5.4.2",
+    "pg": "^8.13.1",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.5"
   }
 }

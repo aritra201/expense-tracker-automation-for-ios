@@ -1,10 +1,8 @@
 const express = require('express');
+const expenseRoutes = require('./sms.route');
+
 const router = express.Router();
-const authRoute = require('./auth.route');
-const userRoute = require('./user.route');
 
-router.use('/auth', authRoute);
-router.use('/user', userRoute);
+router.use('/', expenseRoutes);
 
-
-module.exports = router
+module.exports = router;

@@ -1,7 +1,8 @@
 const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+require('dotenv').config({ path: path.join(__dirname, '..', '..', '.env') });
+const { DEFAULT_GEMINI_MODEL } = require('../common/constant');
 
-const port = process.env.PORT || 3005;
+const port = Number(process.env.PORT || 3000);
 
 module.exports = {
     port,
@@ -37,8 +38,8 @@ module.exports = {
     },
 
     aicConfig: {
-        geminiApiKey: process.env.GEMINI_API_KEY,
-        geminiModel: process.env.GEMINI_MODEL,
+        geminiApiKey: process.env.GEMINI_API_KEY || '',
+        geminiModel: process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL,
     },
 
     telegramConfig: {
@@ -47,9 +48,9 @@ module.exports = {
     },
 
     redisConfig: {
-        host: process.env.REDIS_HOST,
-        port: Number(process.env.REDIS_PORT),
-        password: process.env.REDIS_PASSWORD,
+        host: process.env.REDIS_HOST || 'localhost',
+        port: Number(process.env.REDIS_PORT) || 6379,
+        password: process.env.REDIS_PASSWORD || undefined,
     },
 
     nodemailerConfig: {
