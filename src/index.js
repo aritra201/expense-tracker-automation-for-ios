@@ -25,6 +25,7 @@ app.get('/', (_req, res) => {
   res.send('Expense Tracker Backend Service API');
 });
 
+app.use('/api/v1', routes);
 app.use('/', routes);
 
 app.use(errorHandler);
