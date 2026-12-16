@@ -4,6 +4,20 @@ function formatISTYmd(date = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: TIME.TIMEZONE }).format(date);
 }
 
+function getISTHourMinute(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: TIME.TIMEZONE,
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(date);
+
+  return {
+    hour: Number(parts.find((p) => p.type === 'hour').value),
+    minute: Number(parts.find((p) => p.type === 'minute').value),
+  };
+}
+
 /** e.g. 16 Dec 2026, 7:45 pm (IST) */
 function formatISTDateTime(value) {
   if (!value) return '';
@@ -102,6 +116,7 @@ function parseDateToken(token) {
 
 module.exports = {
   formatISTYmd,
+  getISTHourMinute,
   formatISTDateTime,
   formatISTDisplayDate,
   formatPeriodHeading,

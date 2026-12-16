@@ -7,6 +7,7 @@ const { connectDb } = require('./config/db');
 const queryResolverService = require('./services/query-resolver.service');
 const expenseIntentService = require('./services/expense-intent.service');
 const { TELEGRAM_BOT } = require('./common/constant');
+const { startDayEndScheduler } = require('./jobs/day-end-scheduler');
 
 const chatHistory = new Map();
 
@@ -126,6 +127,7 @@ async function start() {
   }
 
   await connectDb();
+  startDayEndScheduler();
   console.log('telegram RAG bot polling started');
 
   let offset = 0;

@@ -39,12 +39,15 @@ module.exports = {
 
     aicConfig: {
         geminiApiKey: process.env.GEMINI_API_KEY || '',
-        geminiModel: process.env.DEFAULT_GEMINI_MODEL,
+        geminiModel: process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL,
     },
 
     telegramConfig: {
         telegramBotToken: process.env.TELEGRAM_BOT_TOKEN,
         telegramChatId: process.env.TELEGRAM_CHAT_ID,
+        /** Daily spend digest in IST, 24h HH:mm — e.g. 23:59 (11:59 PM) or 11:59 (11:59 AM) */
+        dayEndTime: process.env.TELEGRAM_DAY_END_TIME || '23:59',
+        dayEndEnabled: process.env.TELEGRAM_DAY_END_ENABLED !== 'false',
     },
 
     redisConfig: {
