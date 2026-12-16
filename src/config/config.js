@@ -39,7 +39,7 @@ module.exports = {
 
     aicConfig: {
         geminiApiKey: process.env.GEMINI_API_KEY || '',
-        geminiModel: process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL,
+        geminiModel: process.env.DEFAULT_GEMINI_MODEL,
     },
 
     telegramConfig: {

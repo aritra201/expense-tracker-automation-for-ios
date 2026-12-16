@@ -6,8 +6,10 @@
   "scripts": {
     "start": "node src/index.js",
     "start:worker": "node src/worker.js",
+    "start:telegram-bot": "node src/telegram-bot.js",
     "dev": "node --watch src/index.js",
-    "dev:worker": "node --watch src/worker.js"
+    "dev:worker": "node --watch src/worker.js",
+    "dev:telegram-bot": "node --watch src/telegram-bot.js"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +17,9 @@
   "type": "commonjs",
   "dependencies": {
     "@google/genai": "^1.0.0",
+    "@langchain/core": "^0.3.42",
+    "@langchain/google-genai": "^0.1.12",
+    "@langchain/qdrant": "^0.1.2",
     "bullmq": "^5.34.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",

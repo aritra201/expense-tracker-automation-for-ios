@@ -41,6 +41,10 @@ module.exports = function (sequelize, DataTypes) {
         allowNull: false,
         defaultValue: DataTypes.NOW,
       },
+      embedded_at: {
+        type: DataTypes.DATE,
+        allowNull: true,
+      },
     },
     {
       sequelize,

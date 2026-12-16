@@ -9,6 +9,7 @@ const { RawMessage, Transaction } = require('./model/init-models');
 const { regexParse } = require('./parser/regex');
 const { geminiClassify, geminiEnabled } = require('./parser/gemini');
 const { notify, monthTotal } = require('./services/telegram.service');
+const { embedRawMessageById } = require('./services/sms-embedding.service');
 const {
   RAW_MESSAGE_STATUS,
   RAW_MESSAGE_ERRORS,
@@ -23,13 +24,25 @@ const {
   LIMITS,
 } = require('./common/constant');
 
+const { formatISTDateTime } = require('./utils/date');
+
 const fmt = (n) =>
   Number(n).toLocaleString(FORMAT.AMOUNT_LOCALE, { maximumFractionDigits: 2 });
 
 async function processSms(job) {
   const { rawId } = job.data;
   const raw = await RawMessage.findByPk(rawId);
-  if (!raw || raw.status === RAW_MESSAGE_STATUS.DONE) return;
+  if (!raw) return;
+
+  try {
+    if (!raw.embedded_at) {
+      await embedRawMessageById(rawId);
+    }
+  } catch (embedErr) {
+    console.error('SMS embedding failed:', embedErr.message);
+  }
+
+  if (raw.status === RAW_MESSAGE_STATUS.DONE) return;
 
   let parsed = regexParse(raw.body);
   let source = TRANSACTION_SOURCE.REGEX;
@@ -76,9 +89,10 @@ async function processSms(job) {
       ? TELEGRAM_LABEL.DEBIT
       : TELEGRAM_LABEL.CREDIT;
   const total = await monthTotal();
+  const when = formatISTDateTime(raw.received_at) || date;
   await notify(
     `${arrow} ₹${fmt(parsed.amount)}${parsed.counterparty ? ` · ${parsed.counterparty}` : ''}\n` +
-      `${parsed.category} · ${date}\nMonth spent: ₹${fmt(total)}`
+      `${parsed.category} · ${when}\nMonth spent: ₹${fmt(total)}`
   );
 }
 

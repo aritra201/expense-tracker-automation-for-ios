@@ -97,7 +97,7 @@ const QUEUE = {
   NAME: 'sms-process',
   JOB_PROCESS: 'process',
   JOB_ID_PREFIX: 'raw-',
-  WORKER_CONCURRENCY: 5,
+  WORKER_CONCURRENCY: 2,
   DEFAULT_JOB_OPTIONS: {
     attempts: 5,
     backoff: { type: 'exponential', delay: 5000 },
@@ -122,6 +122,22 @@ const TELEGRAM_LABEL = {
   CREDIT: '🔺 Received',
 };
 
+const TELEGRAM_BOT = {
+  GREETING_RE:
+    /^(hi+|hii+|hello+|hey+|yo+|good\s+(morning|afternoon|evening|night)|namaste)[\s!.,?]*$/i,
+  THANKS_RE: /^(thanks|thank you|thx|ty)[\s!.,]*$/i,
+  HELP_TEXT:
+    'Hi! I answer from your saved expenses (SMS → transactions).\n\n' +
+    'Examples:\n' +
+    '• Give me today all expense\n' +
+    '• Today total expense amount\n' +
+    '• Yesterday expenses / previous day list\n' +
+    '• This week / this month / previous month total\n' +
+    '• Expenses on 16 Dec 2026\n' +
+    '• From 01-12-2026 to 15-12-2026\n\n' +
+    'Other questions search raw SMS (RAG). /clear — forget chat',
+};
+
 const FORMAT = {
   AMOUNT_LOCALE: 'en-IN',
 };
@@ -134,7 +150,7 @@ const LIMITS = {
   RAW_MESSAGE_ERROR_MAX_LENGTH: 500,
 };
 
-const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 module.exports = {
   TABLE,
@@ -154,6 +170,7 @@ module.exports = {
   API,
   TIME,
   TELEGRAM_LABEL,
+  TELEGRAM_BOT,
   FORMAT,
   API_ERRORS,
   LIMITS,
