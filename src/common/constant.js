@@ -127,17 +127,13 @@ const TELEGRAM_BOT = {
     /^(hi+|hii+|hello+|hey+|yo+|good\s+(morning|afternoon|evening|night)|namaste)[\s!.,?]*$/i,
   THANKS_RE: /^(thanks|thank you|thx|ty)[\s!.,]*$/i,
   HELP_TEXT:
-    'Hi! I answer from your saved expenses (SMS → transactions).\n\n' +
-    'Examples:\n' +
-    '• Today spend / Yesterday spend\n' +
+    'Hi! I answer from your saved spend (SMS → transactions).\n\n' +
+    'Use spend or expense — same thing. Examples:\n' +
+    '• Today spend · Yesterday spend · This month spend\n' +
     '• Spend on 16 Dec 2026 · 16 Dec spend\n' +
-    '• Today spend list (itemised)\n' +
-    '• Give me today all expense\n' +
-    '• Today total expense amount\n' +
-    '• Yesterday expenses / previous day list\n' +
-    '• This week / this month / previous month total\n' +
-    '• Expenses on 16 Dec 2026\n' +
-    '• From 01-12-2026 to 15-12-2026\n\n' +
+    '• Give me today all spend · Today spend list\n' +
+    '• Today total spend · Previous week spend\n' +
+    '• From 01-12-2026 to 15-12-2026 spend\n\n' +
     'Other questions search raw SMS (RAG). /clear — forget chat',
 };
 

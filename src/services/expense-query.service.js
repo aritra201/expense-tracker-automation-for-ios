@@ -67,7 +67,7 @@ function formatListReply(label, start, end, rows, sumInfo) {
     return `${i + 1}. ₹${fmt(r.amount)}${who}\n   ${r.category} · ${when}`;
   });
 
-  let text = `${heading}\n${rows.length} expense(s) · Total ₹${fmt(sumInfo.total)}\n\n${lines.join('\n\n')}`;
+  let text = `${heading}\n${rows.length} spend(s) · Total ₹${fmt(sumInfo.total)}\n\n${lines.join('\n\n')}`;
   if (sumInfo.count > rows.length) {
     text += `\n\n(showing ${rows.length} of ${sumInfo.count})`;
   }
@@ -77,9 +77,9 @@ function formatListReply(label, start, end, rows, sumInfo) {
 function formatTotalReply(label, start, end, sumInfo) {
   const heading = formatPeriodHeading(label, start, end);
   if (!sumInfo.count) {
-    return `${heading}\nTotal ₹0 — no debit expenses found.`;
+    return `${heading}\nTotal ₹0 — no spend recorded.`;
   }
-  return `${heading}\nTotal ₹${fmt(sumInfo.total)} (${sumInfo.count} expense(s))`;
+  return `${heading}\nTotal ₹${fmt(sumInfo.total)} (${sumInfo.count} spend(s))`;
 }
 
 async function answerStructuredExpense(intent) {

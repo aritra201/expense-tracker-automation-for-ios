@@ -53,7 +53,7 @@ async function handleQuestion(chatId, question) {
     if (!ragConfig.ENABLED) {
       await sendText(
         chatId,
-        'Could not parse that as a date/expense query. Set GEMINI_API_KEY + QDRANT_URL for free-form SMS search.'
+        'Could not parse that as a date/spend query. Set GEMINI_API_KEY + QDRANT_URL for free-form SMS search.'
       );
       return;
     }
@@ -110,7 +110,7 @@ async function pollUpdates(offset = 0) {
       continue;
     }
     if (casual === 'thanks') {
-      await sendText(msg.chat.id, "You're welcome. Ask anytime about your SMS expenses.");
+      await sendText(msg.chat.id, "You're welcome. Ask anytime about your spend (e.g. today spend).");
       continue;
     }
 

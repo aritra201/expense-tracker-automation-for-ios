@@ -27,10 +27,10 @@ function buildDayEndMessage(ymd, sumInfo, rows, monthSpend) {
   if (!sumInfo.count) {
     lines.push("Today you spent ₹0 (no debits recorded).");
   } else {
-    lines.push(`Today you spent ₹${fmt(sumInfo.total)} (${sumInfo.count} expense(s)).`);
+    lines.push(`Today you spent ₹${fmt(sumInfo.total)} (${sumInfo.count} spend(s)).`);
     lines.push(`This month so far: ₹${fmt(monthSpend)}`);
     lines.push('');
-    lines.push('Today’s expenses:');
+    lines.push('Today’s spend:');
     rows.forEach((row, i) => lines.push(formatExpenseLine(row, i + 1)));
     if (sumInfo.count > rows.length) {
       lines.push(`\n(showing ${rows.length} of ${sumInfo.count})`);
