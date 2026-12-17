@@ -129,6 +129,9 @@ const TELEGRAM_BOT = {
   HELP_TEXT:
     'Hi! I answer from your saved expenses (SMS → transactions).\n\n' +
     'Examples:\n' +
+    '• Today spend / Yesterday spend\n' +
+    '• Spend on 16 Dec 2026 · 16 Dec spend\n' +
+    '• Today spend list (itemised)\n' +
     '• Give me today all expense\n' +
     '• Today total expense amount\n' +
     '• Yesterday expenses / previous day list\n' +
